@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Booking Successful | Train Reservation System</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    rgba(219, 239, 255, 0.88),
+                    rgba(240, 248, 255, 0.94)
+                ),
+                radial-gradient(
+                    circle at 80% 20%,
+                    #93c5fd,
+                    transparent 35%
+                );
+
+            color: #172554;
+
+            overflow-x: hidden;
+
+        }
+
+
+        /* =================================================
+           HEADER
+        ================================================= */
+
+        header {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #071b4d,
+                    #1d4ed8
+                );
+
+            color: white;
+
+            padding: 17px 7%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            box-shadow:
+                0 4px 15px
+                rgba(0, 0, 0, 0.18);
+
+        }
+
+
+        .logo {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+        }
+
+
+        .logo-icon {
+
+            font-size: 38px;
+
+        }
+
+
+        .logo h1 {
+
+            font-size: 23px;
+
+            letter-spacing: 0.3px;
+
+        }
+
+
+        .logo p {
+
+            margin-top: 3px;
+
+            font-size: 13px;
+
+            color: #dbeafe;
+
+        }
+
+
+        .tagline {
+
+            font-size: 15px;
+
+            font-style: italic;
+
+            color: #dbeafe;
+
+        }
+
+
+        /* =================================================
+           BACKGROUND DECORATIONS
+        ================================================= */
+
+        .background-circle {
+
+            position: fixed;
+
+            border-radius: 50%;
+
+            z-index: -1;
+
+            opacity: 0.35;
+
+        }
+
+
+        .circle-one {
+
+            width: 350px;
+
+            height: 350px;
+
+            background: #93c5fd;
+
+            top: 130px;
+
+            right: -120px;
+
+        }
+
+
+        .circle-two {
+
+            width: 280px;
+
+            height: 280px;
+
+            background: #bfdbfe;
+
+            bottom: -80px;
+
+            left: -90px;
+
+        }
+
+
+        .cloud {
+
+            position: fixed;
+
+            font-size: 75px;
+
+            opacity: 0.20;
+
+            z-index: -1;
+
+        }
+
+
+        .cloud-one {
+
+            top: 160px;
+
+            left: 4%;
+
+        }
+
+
+        .cloud-two {
+
+            top: 290px;
+
+            right: 4%;
+
+        }
+
+
+        /* =================================================
+           MAIN CONTAINER
+        ================================================= */
+
+        .main-container {
+
+            width: 90%;
+
+            max-width: 1200px;
+
+            margin: 45px auto;
+
+            display: grid;
+
+            grid-template-columns:
+                minmax(0, 1.5fr)
+                minmax(280px, 0.7fr);
+
+            gap: 30px;
+
+            align-items: center;
+
+        }
+
+
+        /* =================================================
+           SUCCESS CARD
+        ================================================= */
+
+        .success-card {
+
+            background:
+                rgba(255, 255, 255, 0.96);
+
+            border-radius: 22px;
+
+            padding: 38px;
+
+            box-shadow:
+                0 15px 40px
+                rgba(30, 64, 175, 0.14);
+
+            border:
+                1px solid
+                rgba(147, 197, 253, 0.65);
+
+        }
+
+
+        /* =================================================
+           SUCCESS TITLE
+        ================================================= */
+
+        .success-title {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .success-icon {
+
+            width: 58px;
+
+            height: 58px;
+
+            border-radius: 50%;
+
+            background: #dcfce7;
+
+            color: #16a34a;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 34px;
+
+            box-shadow:
+                0 4px 12px
+                rgba(22, 163, 74, 0.15);
+
+        }
+
+
+        .success-title h2 {
+
+            font-size: 32px;
+
+            color: #172554;
+
+        }
+
+
+        .success-description {
+
+            color: #64748b;
+
+            font-size: 15px;
+
+            margin-bottom: 28px;
+
+            line-height: 1.6;
+
+        }
+
+
+        /* =================================================
+           DETAILS BOX
+        ================================================= */
+
+        .details-box {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eff6ff,
+                    #f8fbff
+                );
+
+            border-radius: 15px;
+
+            padding: 25px;
+
+            border:
+                1px solid
+                #dbeafe;
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 22px;
+
+        }
+
+
+        .detail {
+
+            display: flex;
+
+            gap: 13px;
+
+            align-items: flex-start;
+
+        }
+
+
+        .detail-icon {
+
+            width: 38px;
+
+            height: 38px;
+
+            min-width: 38px;
+
+            border-radius: 9px;
+
+            background: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 19px;
+
+            box-shadow:
+                0 2px 7px
+                rgba(0, 0, 0, 0.07);
+
+        }
+
+
+        .detail-label {
+
+            font-size: 13px;
+
+            color: #64748b;
+
+            margin-bottom: 3px;
+
+        }
+
+
+        .detail-value {
+
+            font-size: 15px;
+
+            font-weight: 700;
+
+            color: #172554;
+
+            word-break: break-word;
+
+        }
+
+
+        /* =================================================
+           ACTION BUTTONS
+        ================================================= */
+
+        .actions {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr 1fr;
+
+            gap: 12px;
+
+            margin-top: 28px;
+
+        }
+
+
+        .action-button {
+
+            text-decoration: none;
+
+            padding: 13px 15px;
+
+            border-radius: 9px;
+
+            text-align: center;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            transition: 0.2s;
+
+        }
+
+
+        .primary-button {
+
+            background: #1d4ed8;
+
+            color: white;
+
+        }
+
+
+        .primary-button:hover {
+
+            background: #1e40af;
+
+            transform: translateY(-2px);
+
+        }
+
+
+        .secondary-button {
+
+            background: white;
+
+            color: #1d4ed8;
+
+            border:
+                1px solid
+                #93c5fd;
+
+        }
+
+
+        .secondary-button:hover {
+
+            background: #eff6ff;
+
+            transform: translateY(-2px);
+
+        }
+
+
+        /* =================================================
+           JOURNEY CARD
+        ================================================= */
+
+        .journey-card {
+
+            min-height: 420px;
+
+            border-radius: 22px;
+
+            overflow: hidden;
+
+            position: relative;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #bfdbfe 0%,
+                    #dbeafe 45%,
+                    #fef3c7 100%
+                );
+
+            box-shadow:
+                0 15px 40px
+                rgba(30, 64, 175, 0.13);
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: space-between;
+
+            padding: 30px;
+
+        }
+
+
+        /* =================================================
+           SUN
+        ================================================= */
+
+        .sun {
+
+            position: absolute;
+
+            width: 110px;
+
+            height: 110px;
+
+            border-radius: 50%;
+
+            background: #fde68a;
+
+            right: 55px;
+
+            top: 65px;
+
+            box-shadow:
+                0 0 50px
+                rgba(250, 204, 21, 0.45);
+
+        }
+
+
+        /* =================================================
+           MOUNTAINS
+        ================================================= */
+
+        .mountains {
+
+            position: absolute;
+
+            bottom: 95px;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 150px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    transparent 48%,
+                    #93c5fd 49%,
+                    #93c5fd 70%,
+                    transparent 71%
+                );
+
+            opacity: 0.75;
+
+        }
+
+
+        /* =================================================
+           JOURNEY TEXT
+        ================================================= */
+
+        .journey-text {
+
+            position: relative;
+
+            z-index: 2;
+
+            text-align: center;
+
+        }
+
+
+        .journey-text h2 {
+
+            font-size: 30px;
+
+            font-style: italic;
+
+            color: #1e3a8a;
+
+        }
+
+
+        .journey-text p {
+
+            margin-top: 12px;
+
+            color: #475569;
+
+            line-height: 1.6;
+
+        }
+
+
+        /* =================================================
+           TRAIN
+        ================================================= */
+
+        .train {
+
+            position: relative;
+
+            z-index: 3;
+
+            font-size: 105px;
+
+            text-align: center;
+
+            filter:
+                drop-shadow(
+                    0 8px 8px
+                    rgba(0, 0, 0, 0.15)
+                );
+
+        }
+
+
+        /* =================================================
+           TRACK
+        ================================================= */
+
+        .track {
+
+            position: absolute;
+
+            bottom: 70px;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 7px;
+
+            background: #64748b;
+
+            box-shadow:
+                0 12px 0 #94a3b8;
+
+        }
+
+
+        /* =================================================
+           FOOTER
+        ================================================= */
+
+        footer {
+
+            text-align: center;
+
+            color: #64748b;
+
+            font-size: 13px;
+
+            padding: 10px 20px 30px;
+
+        }
+
+
+        /* =================================================
+           RESPONSIVE
+        ================================================= */
+
+        @media (max-width: 850px) {
+
+            .main-container {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .journey-card {
+
+                min-height: 300px;
+
+            }
+
+        }
+
+
+        @media (max-width: 650px) {
+
+            header {
+
+                flex-direction: column;
+
+                gap: 10px;
+
+                text-align: center;
+
+            }
+
+
+            .tagline {
+
+                display: none;
+
+            }
+
+
+            .success-card {
+
+                padding: 24px;
+
+            }
+
+
+            .success-title h2 {
+
+                font-size: 25px;
+
+            }
+
+
+            .details-box {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .actions {
+
+                grid-template-columns: 1fr;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =================================================
+         BACKGROUND
+    ================================================= -->
+
+    <div class="background-circle circle-one"></div>
+
+    <div class="background-circle circle-two"></div>
+
+    <div class="cloud cloud-one">
+        ☁️
+    </div>
+
+    <div class="cloud cloud-two">
+        ☁️
+    </div>
+
+
+
+    <!-- =================================================
+         HEADER
+    ================================================= -->
+
+    <header>
+
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                🚆
+            </div>
+
+            <div>
+
+                <h1>
+                    Train Reservation System
+                </h1>
+
+                <p>
+                    Fast • Secure • Reliable Railway Booking
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="tagline">
+
+            Journey Begins With a Ticket ✨
+
+        </div>
+
+
+    </header>
+
+
+
+    <!-- =================================================
+         MAIN CONTENT
+    ================================================= -->
+
+    <main class="main-container">
+
+
+        <!-- =================================================
+             SUCCESS DETAILS
+        ================================================= -->
+
+        <section class="success-card">
+
+
+            <div class="success-title">
+
+                <div class="success-icon">
+                    ✓
+                </div>
+
+
+                <h2>
+                    Booking Successful! 🎉
+                </h2>
+
+            </div>
+
+
+            <p class="success-description">
+
+                Your train ticket has been booked successfully.
+                Please keep your booking details for your journey.
+
+            </p>
+
+
+
+            <!-- =================================================
+                 BOOKING DETAILS
+            ================================================= -->
+
+            <div class="details-box">
+
+
+                <!-- BOOKING ID -->
+
+                <div class="detail">
+
+                    <div class="detail-icon">
+                        🎟️
+                    </div>
+
+                    <div>
+
+                        <div class="detail-label">
+                            Booking ID
+                        </div>
+
+                        <div class="detail-value">
+                            {{ booking.booking_id }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PASSENGER -->
+
+                <div class="detail">
+
+                    <div class="detail-icon">
+                        👤
+                    </div>
+
+                    <div>
+
+                        <div class="detail-label">
+                            Passenger
+                        </div>
+
+                        <div class="detail-value">
+                            {{ booking.name }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- AGE -->
+
+                <div class="detail">
+
+                    <div class="detail-icon">
+                        🎂
+                    </div>
+
+                    <div>
+
+                        <div class="detail-label">
+                            Age
+                        </div>
+
+                        <div class="detail-value">
+                            {{ booking.age or "Not provided" }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- GENDER -->
+
+                <div class="detail">
+
+                    <div class="detail-icon">
+                        ⚧
+                    </div>
+
+                    <div>
+
+                        <div class="detail-label">
+                            Gender
+                        </div>
+
+                        <div class="detail-value">
+                            {{ booking.gender or "Not provided" }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- TRAIN -->
+
+                <div class="detail">
+
+                    <div class="detail-icon">
+                        🚆
+                    </div>
+
+                    <div>
+
+                        <div class="detail-label">
+                            Train
+                        </div>
+
+                        <div class="detail-value">
+                            {{ booking.train or "Not provided" }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- FROM -->
+
+                <div class="detail">
+
+                    <div class="detail-icon">
+                        📍
+                    </div>
+
+                    <div>
+
+                        <div class="detail-label">
+                            From
+                        </div>
+
+                        <div class="detail-value">
+                            {{ booking.source or "Not provided" }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- TO -->
+
+                <div class="detail">
+
+                    <div class="detail-icon">
+                        📍
+                    </div>
+
+                    <div>
+
+                        <div class="detail-label">
+                            To
+                        </div>
+
+                        <div class="detail-value">
+                            {{ booking.destination or "Not provided" }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- JOURNEY DATE -->
+
+                <div class="detail">
+
+                    <div class="detail-icon">
+                        📅
+                    </div>
+
+                    <div>
+
+                        <div class="detail-label">
+                            Journey Date
+                        </div>
+
+                        <div class="detail-value">
+                            {{ booking.date or "Not provided" }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- TICKETS -->
+
+                <div class="detail">
+
+                    <div class="detail-icon">
+                        🎫
+                    </div>
+
+                    <div>
+
+                        <div class="detail-label">
+                            Tickets
+                        </div>
+
+                        <div class="detail-value">
+                            {{ booking.tickets or "1" }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- TRAVEL CLASS -->
+
+                <div class="detail">
+
+                    <div class="detail-icon">
+                        💺
+                    </div>
+
+                    <div>
+
+                        <div class="detail-label">
+                            Travel Class
+                        </div>
+
+                        <div class="detail-value">
+                            {{ booking.travel_class or "Not selected" }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- BERTH -->
+
+                <div class="detail">
+
+                    <div class="detail-icon">
+                        🛏️
+                    </div>
+
+                    <div>
+
+                        <div class="detail-label">
+                            Berth Preference
+                        </div>
+
+                        <div class="detail-value">
+                            {{ booking.berth or "Not selected" }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 ACTION BUTTONS
+            ================================================= -->
+
+            <div class="actions">
+
+
+                <a
+                    href="/book"
+                    class="action-button primary-button"
+                >
+                    🎟️ Book Another Ticket
+                </a>
+
+
+                <a
+                    href="/bookings"
+                    class="action-button secondary-button"
+                >
+                    📋 View All Bookings
+                </a>
+
+
+                <a
+                    href="/"
+                    class="action-button secondary-button"
+                >
+                    ← Back to Home
+                </a>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             JOURNEY CARD
+        ================================================= -->
+
+        <aside class="journey-card">
+
+
+            <div class="sun"></div>
+
+
+            <div class="journey-text">
+
+                <h2>
+                    Safe Journey! ✨
+                </h2>
+
+                <p>
+
+                    Thank you for choosing<br>
+
+                    our Train Reservation System.
+
+                </p>
+
+            </div>
+
+
+            <div class="mountains"></div>
+
+
+            <div class="train">
+                🚆
+            </div>
+
+
+            <div class="track"></div>
+
+
+        </aside>
+
+
+    </main>
+
+
+
+    <!-- =================================================
+         FOOTER
+    ================================================= -->
+
+    <footer>
+
+        🚆 Train Reservation System
+        &nbsp; | &nbsp;
+        Data Structures Project
+
+    </footer>
+
+
+</body>
+
+</html>

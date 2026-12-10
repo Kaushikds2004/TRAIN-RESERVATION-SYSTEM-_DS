@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backtracking Route Finder</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1f2937;
+        }
+
+        header {
+            background: #1e3a8a;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0 0 8px 0;
+            font-size: 28px;
+        }
+
+        header p {
+            margin: 0;
+            font-size: 15px;
+            opacity: 0.9;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 900px;
+            margin: 40px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h2 {
+            color: #1e3a8a;
+            margin-top: 0;
+        }
+
+        .info {
+            background: #eff6ff;
+            padding: 18px 22px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: left;
+            line-height: 1.6;
+            border-left: 4px solid #2563eb;
+        }
+
+        .info p {
+            margin: 8px 0;
+        }
+
+        .route-form {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .form-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #374151;
+        }
+
+        .route-form select {
+            padding: 10px 14px;
+            font-size: 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            outline: none;
+            background: white;
+            color: #1f2937;
+        }
+
+        .route-form select:focus {
+            border-color: #2563eb;
+        }
+
+        button {
+            background: #1e3a8a;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        button:hover {
+            background: #172554;
+            transform: translateY(-1px);
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 22px;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        .result h2 {
+            color: #166534;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .route-badges {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .station-badge {
+            background: #1e3a8a;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 15px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+        }
+
+        .route-arrow {
+            font-size: 20px;
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        .details-box {
+            background: white;
+            padding: 16px 20px;
+            border-radius: 8px;
+            border: 1px solid #dcfce7;
+            margin-top: 15px;
+        }
+
+        .details-box p {
+            margin: 8px 0;
+            font-size: 14px;
+            color: #374151;
+        }
+
+        .details-box b {
+            color: #1e3a8a;
+        }
+
+        .no-route {
+            margin-top: 25px;
+            padding: 20px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 10px;
+            color: #991b1b;
+        }
+
+        .network-preview {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 25px;
+            text-align: left;
+            font-size: 13px;
+            color: #475569;
+        }
+
+        .network-preview h4 {
+            margin: 0 0 10px;
+            color: #1e3a8a;
+            font-size: 14px;
+        }
+
+        .network-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+
+        .network-item {
+            background: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            text-decoration: none;
+            color: #1e3a8a;
+            font-weight: bold;
+            transition: color 0.2s;
+        }
+
+        .back:hover {
+            color: #172554;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🚆 Backtracking Route Finder</h1>
+    <p>Phase 4 – Algorithmic Problem Solving</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>Backtracking Technique</h2>
+
+        <div class="info">
+            <p>
+                <b>How it works:</b> The system searches for connected railway routes from the source station to the destination station using <b>Depth-First Search (DFS) with Backtracking</b>.
+            </p>
+            <p>
+                Whenever a path leads to a dead end or an already visited station, the algorithm <b>backtracks</b> by undoing the previous move (<code>path.pop()</code> and <code>visited.remove(current)</code>) and systematically explores alternative tracks.
+            </p>
+        </div>
+
+        <form action="/backtracking" method="GET" class="route-form">
+            <div class="form-group">
+                <label for="start">Source:</label>
+                <select name="start" id="start">
+                    <option value="Bangalore" {% if start_station == 'Bangalore' %}selected{% endif %}>Bangalore</option>
+                    <option value="Chennai" {% if start_station == 'Chennai' %}selected{% endif %}>Chennai</option>
+                    <option value="Hyderabad" {% if start_station == 'Hyderabad' %}selected{% endif %}>Hyderabad</option>
+                    <option value="New Delhi" {% if start_station == 'New Delhi' %}selected{% endif %}>New Delhi</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="destination">Destination:</label>
+                <select name="destination" id="destination">
+                    <option value="New Delhi" {% if destination_station == 'New Delhi' %}selected{% endif %}>New Delhi</option>
+                    <option value="Chennai" {% if destination_station == 'Chennai' %}selected{% endif %}>Chennai</option>
+                    <option value="Hyderabad" {% if destination_station == 'Hyderabad' %}selected{% endif %}>Hyderabad</option>
+                    <option value="Bangalore" {% if destination_station == 'Bangalore' %}selected{% endif %}>Bangalore</option>
+                </select>
+            </div>
+
+            <button type="submit">
+                🔍 Find Route Using Backtracking
+            </button>
+        </form>
+
+        {% if route %}
+
+        <div class="result">
+
+            <h2>✅ Route Discovered</h2>
+
+            <div class="route-badges">
+                {% for station in route %}
+                    <span class="station-badge">{{ station }}</span>
+                    {% if not loop.last %}
+                        <span class="route-arrow">➔</span>
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            <div class="details-box">
+                <p><b>Start Station:</b> {{ start_station }}</p>
+                <p><b>Destination Station:</b> {{ destination_station }}</p>
+                <p><b>Total Stops:</b> {{ route|length }}</p>
+                <p><b>Algorithmic Strategy:</b> DFS exploration with state rollback on dead ends until destination reached.</p>
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="no-route">
+            <h3>❌ No Valid Route Found</h3>
+            <p>
+                Backtracking explored all connected network branches from <b>{{ start_station }}</b> to <b>{{ destination_station }}</b>, but no path connects them in the railway graph.
+            </p>
+        </div>
+
+        {% endif %}
+
+        <div class="network-preview">
+            <h4>🗺️ Active Railway Graph Connections</h4>
+            <div class="network-grid">
+                <div class="network-item"><b>Bangalore</b> ➔ Chennai, Hyderabad</div>
+                <div class="network-item"><b>Chennai</b> ➔ New Delhi</div>
+                <div class="network-item"><b>Hyderabad</b> ➔ New Delhi</div>
+                <div class="network-item"><b>New Delhi</b> ➔ Terminal (End)</div>
+            </div>
+        </div>
+
+        <a href="/" class="back">
+            ← Back to Home
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

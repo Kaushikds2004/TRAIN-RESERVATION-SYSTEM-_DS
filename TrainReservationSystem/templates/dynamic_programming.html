@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Programming - Minimum Tickets</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1f2937;
+        }
+
+        header {
+            background: #1e3a8a;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0 0 8px 0;
+            font-size: 28px;
+        }
+
+        header p {
+            margin: 0;
+            font-size: 15px;
+            opacity: 0.9;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 900px;
+            margin: 40px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h2 {
+            color: #1e3a8a;
+            margin-top: 0;
+        }
+
+        .info {
+            background: #eff6ff;
+            padding: 18px 22px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: left;
+            line-height: 1.6;
+            border-left: 4px solid #2563eb;
+        }
+
+        .info p {
+            margin: 8px 0;
+        }
+
+        .values-display {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .token-badge {
+            background: #dbeafe;
+            color: #1e40af;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            border: 1px solid #bfdbfe;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 22px;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        .result h2 {
+            color: #166534;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .details-box {
+            background: white;
+            padding: 16px 20px;
+            border-radius: 8px;
+            border: 1px solid #dcfce7;
+            margin-top: 15px;
+        }
+
+        .details-box p {
+            margin: 8px 0;
+            font-size: 14px;
+            color: #374151;
+        }
+
+        .details-box b {
+            color: #1e3a8a;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            text-decoration: none;
+            color: #1e3a8a;
+            font-weight: bold;
+            transition: color 0.2s;
+        }
+
+        .back:hover {
+            color: #172554;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>💰 Dynamic Programming Fare Calculator</h1>
+    <p>Phase 4 – Algorithmic Problem Solving</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>Dynamic Programming Technique</h2>
+
+        <div class="info">
+            <p>
+                <b>Objective:</b> Find the minimum number of ticket denomination units needed to make an exact target fare amount of <b>₹{{ amount }}</b>.
+            </p>
+            <p>
+                <b>DP Recurrence:</b> <code>dp[i] = min(dp[i], dp[i - val] + 1)</code> for each denomination <code>val</code> in available ticket values.
+            </p>
+        </div>
+
+        <div class="values-display">
+            {% for val in ticket_values %}
+            <span class="token-badge">🎟️ Denomination ₹{{ val }}</span>
+            {% endfor %}
+        </div>
+
+        <div class="result">
+
+            <h2>✅ Optimal Substructure Result</h2>
+
+            <div class="details-box">
+                <p><b>Target Amount:</b> ₹{{ amount }}</p>
+                <p><b>Available Ticket Units:</b> {{ ticket_values }}</p>
+                <p><b>Minimum Tickets Required:</b> <span style="font-size: 18px; color: #16a34a; font-weight: bold;">{{ result }} tickets</span></p>
+                <p><b>Computational Complexity:</b> O(Amount × Values) time, O(Amount) space</p>
+            </div>
+
+        </div>
+
+        <a href="/" class="back">
+            ← Back to Home
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

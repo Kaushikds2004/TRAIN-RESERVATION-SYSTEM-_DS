@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Available Trains | Train Reservation System</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eff6ff,
+                    #dbeafe
+                );
+
+            color: #172554;
+
+        }
+
+
+        /* =================================================
+           HEADER
+        ================================================= */
+
+        header {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #071b4d,
+                    #1d4ed8
+                );
+
+            color: white;
+
+            padding: 17px 7%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            box-shadow:
+                0 4px 15px
+                rgba(0, 0, 0, 0.18);
+
+        }
+
+
+        .logo {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+        }
+
+
+        .logo-icon {
+
+            font-size: 38px;
+
+        }
+
+
+        .logo h1 {
+
+            font-size: 23px;
+
+            letter-spacing: 0.3px;
+
+        }
+
+
+        .logo p {
+
+            margin-top: 3px;
+
+            font-size: 13px;
+
+            color: #dbeafe;
+
+        }
+
+
+        .header-link {
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 15px;
+
+            font-weight: 600;
+
+        }
+
+
+        .header-link:hover {
+
+            text-decoration: underline;
+
+        }
+
+
+        /* =================================================
+           MAIN
+        ================================================= */
+
+        .container {
+
+            width: 90%;
+
+            max-width: 1150px;
+
+            margin: 35px auto;
+
+        }
+
+
+        /* =================================================
+           PAGE TITLE
+        ================================================= */
+
+        .page-title {
+
+            margin-bottom: 22px;
+
+        }
+
+
+        .page-title h2 {
+
+            font-size: 30px;
+
+            color: #172554;
+
+        }
+
+
+        .page-title p {
+
+            margin-top: 7px;
+
+            color: #64748b;
+
+            font-size: 15px;
+
+        }
+
+
+        /* =================================================
+           SEARCH SUMMARY
+        ================================================= */
+
+        .search-summary {
+
+            background: white;
+
+            border-radius: 18px;
+
+            padding: 22px;
+
+            margin-bottom: 25px;
+
+            box-shadow:
+                0 8px 25px
+                rgba(30, 64, 175, 0.10);
+
+            border:
+                1px solid #bfdbfe;
+
+        }
+
+
+        .summary-title {
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            color: #1e3a8a;
+
+            margin-bottom: 17px;
+
+        }
+
+
+        .summary-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 15px;
+
+        }
+
+
+        .summary-item {
+
+            background: #eff6ff;
+
+            border-radius: 10px;
+
+            padding: 13px;
+
+        }
+
+
+        .summary-label {
+
+            color: #64748b;
+
+            font-size: 12px;
+
+            margin-bottom: 5px;
+
+        }
+
+
+        .summary-value {
+
+            color: #172554;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            word-break: break-word;
+
+        }
+
+
+        /* =================================================
+           TRAIN CARD
+        ================================================= */
+
+        .train-card {
+
+            background: white;
+
+            border-radius: 18px;
+
+            padding: 25px;
+
+            margin-bottom: 18px;
+
+            box-shadow:
+                0 8px 25px
+                rgba(30, 64, 175, 0.10);
+
+            border:
+                1px solid #dbeafe;
+
+            transition: 0.25s;
+
+        }
+
+
+        .train-card:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 14px 32px
+                rgba(30, 64, 175, 0.15);
+
+        }
+
+
+        /* =================================================
+           TRAIN HEADER
+        ================================================= */
+
+        .train-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: flex-start;
+
+            margin-bottom: 22px;
+
+        }
+
+
+        .train-name {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+        }
+
+
+        .train-icon {
+
+            width: 48px;
+
+            height: 48px;
+
+            border-radius: 12px;
+
+            background: #eff6ff;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 25px;
+
+        }
+
+
+        .train-name h3 {
+
+            color: #172554;
+
+            font-size: 19px;
+
+        }
+
+
+        .train-number {
+
+            color: #64748b;
+
+            font-size: 13px;
+
+            margin-top: 4px;
+
+        }
+
+
+        .available {
+
+            background: #dcfce7;
+
+            color: #15803d;
+
+            padding: 7px 13px;
+
+            border-radius: 20px;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+        }
+
+
+        /* =================================================
+           TRAIN TIMINGS
+        ================================================= */
+
+        .journey-row {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1.2fr 1fr;
+
+            align-items: center;
+
+            gap: 20px;
+
+            padding: 20px 0;
+
+            border-top:
+                1px solid #e2e8f0;
+
+            border-bottom:
+                1px solid #e2e8f0;
+
+        }
+
+
+        .time-box {
+
+            text-align: center;
+
+        }
+
+
+        .time {
+
+            font-size: 27px;
+
+            font-weight: 800;
+
+            color: #172554;
+
+        }
+
+
+        .station {
+
+            margin-top: 5px;
+
+            color: #475569;
+
+            font-size: 14px;
+
+        }
+
+
+        .time-line {
+
+            text-align: center;
+
+            position: relative;
+
+        }
+
+
+        .duration {
+
+            color: #64748b;
+
+            font-size: 12px;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .line {
+
+            height: 3px;
+
+            background: #93c5fd;
+
+            position: relative;
+
+        }
+
+
+        .line::before {
+
+            content: "";
+
+            width: 10px;
+
+            height: 10px;
+
+            background: #1d4ed8;
+
+            border-radius: 50%;
+
+            position: absolute;
+
+            left: 0;
+
+            top: -4px;
+
+        }
+
+
+        .line::after {
+
+            content: "";
+
+            width: 10px;
+
+            height: 10px;
+
+            background: #1d4ed8;
+
+            border-radius: 50%;
+
+            position: absolute;
+
+            right: 0;
+
+            top: -4px;
+
+        }
+
+
+        /* =================================================
+           CLASS SECTION
+        ================================================= */
+
+        .class-section {
+
+            margin-top: 20px;
+
+        }
+
+
+        .class-title {
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            color: #334155;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .classes {
+
+            display: flex;
+
+            gap: 12px;
+
+            flex-wrap: wrap;
+
+        }
+
+
+        .class-box {
+
+            background: #f8fafc;
+
+            border:
+                1px solid #cbd5e1;
+
+            border-radius: 9px;
+
+            padding: 10px 15px;
+
+            min-width: 115px;
+
+            text-align: center;
+
+        }
+
+
+        .class-code {
+
+            font-weight: 800;
+
+            color: #1d4ed8;
+
+            font-size: 14px;
+
+        }
+
+
+        .class-name {
+
+            color: #64748b;
+
+            font-size: 11px;
+
+            margin-top: 3px;
+
+        }
+
+
+        /* =================================================
+           BOTTOM SECTION
+        ================================================= */
+
+        .train-footer {
+
+            margin-top: 22px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 20px;
+
+        }
+
+
+        .booking-info {
+
+            color: #64748b;
+
+            font-size: 13px;
+
+        }
+
+
+        .select-btn {
+
+            display: inline-block;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #1d4ed8,
+                    #2563eb
+                );
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 12px 24px;
+
+            border-radius: 9px;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            transition: 0.2s;
+
+        }
+
+
+        .select-btn:hover {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #1e40af,
+                    #1d4ed8
+                );
+
+            transform: translateY(-2px);
+
+        }
+
+
+        /* =================================================
+           NO RESULTS
+        ================================================= */
+
+        .no-results {
+
+            background: white;
+
+            border-radius: 18px;
+
+            padding: 60px 25px;
+
+            text-align: center;
+
+            box-shadow:
+                0 8px 25px
+                rgba(30, 64, 175, 0.10);
+
+        }
+
+
+        .no-results-icon {
+
+            font-size: 55px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .no-results h3 {
+
+            font-size: 24px;
+
+            color: #172554;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .no-results p {
+
+            color: #64748b;
+
+            margin-bottom: 22px;
+
+        }
+
+
+        .home-btn {
+
+            display: inline-block;
+
+            text-decoration: none;
+
+            background: #1d4ed8;
+
+            color: white;
+
+            padding: 11px 22px;
+
+            border-radius: 8px;
+
+            font-weight: 700;
+
+        }
+
+
+        /* =================================================
+           FOOTER
+        ================================================= */
+
+        footer {
+
+            text-align: center;
+
+            color: #64748b;
+
+            font-size: 13px;
+
+            padding: 15px 20px 30px;
+
+        }
+
+
+        /* =================================================
+           RESPONSIVE
+        ================================================= */
+
+        @media (max-width: 800px) {
+
+            header {
+
+                padding: 15px 5%;
+
+            }
+
+
+            .summary-grid {
+
+                grid-template-columns:
+                    1fr 1fr;
+
+            }
+
+
+            .journey-row {
+
+                grid-template-columns:
+                    1fr;
+
+                gap: 12px;
+
+            }
+
+
+            .line {
+
+                width: 70%;
+
+                margin: auto;
+
+            }
+
+
+            .train-footer {
+
+                flex-direction: column;
+
+                align-items: stretch;
+
+            }
+
+
+            .select-btn {
+
+                text-align: center;
+
+            }
+
+        }
+
+
+        @media (max-width: 550px) {
+
+            .logo h1 {
+
+                font-size: 18px;
+
+            }
+
+
+            .logo p {
+
+                font-size: 11px;
+
+            }
+
+
+            .header-link {
+
+                display: none;
+
+            }
+
+
+            .container {
+
+                width: 94%;
+
+            }
+
+
+            .summary-grid {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .train-header {
+
+                flex-direction: column;
+
+                gap: 12px;
+
+            }
+
+
+            .classes {
+
+                flex-direction: column;
+
+            }
+
+
+            .class-box {
+
+                width: 100%;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =================================================
+         HEADER
+    ================================================= -->
+
+    <header>
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                🚆
+            </div>
+
+            <div>
+
+                <h1>
+                    Train Reservation System
+                </h1>
+
+                <p>
+                    Fast • Secure • Reliable Railway Booking
+                </p>
+
+            </div>
+
+        </div>
+
+<div style="display: flex; align-items: center; gap: 25px;">
+
+    <a href="/bookings" class="header-link">
+        📋 My Bookings
+    </a>
+
+    <a href="/" class="header-link">
+        ← Back to Home
+    </a>
+
+</div>
+        
+
+    </header>
+
+
+
+    <!-- =================================================
+         MAIN CONTENT
+    ================================================= -->
+
+    <main class="container">
+
+
+        <!-- PAGE TITLE -->
+
+        <div class="page-title">
+
+            <h2>
+                Available Trains 🚆
+            </h2>
+
+            <p>
+                Choose a train for your journey
+            </p>
+
+        </div>
+
+
+
+        <!-- =================================================
+             SEARCH SUMMARY
+        ================================================= -->
+
+        <div class="search-summary">
+
+            <div class="summary-title">
+
+                🔎 Your Search
+
+            </div>
+
+
+            <div class="summary-grid">
+
+
+                <div class="summary-item">
+
+                    <div class="summary-label">
+                        FROM
+                    </div>
+
+                    <div class="summary-value">
+
+                        {{ from_station or "All Stations" }}
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="summary-item">
+
+                    <div class="summary-label">
+                        TO
+                    </div>
+
+                    <div class="summary-value">
+
+                        {{ to_station or "All Destinations" }}
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="summary-item">
+
+                    <div class="summary-label">
+                        JOURNEY DATE
+                    </div>
+
+                    <div class="summary-value">
+
+                        {{ journey_date or "Not selected" }}
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="summary-item">
+
+                    <div class="summary-label">
+                        PASSENGERS
+                    </div>
+
+                    <div class="summary-value">
+
+                        {{ passengers }}
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             TRAIN RESULTS
+        ================================================= -->
+
+        {% if trains %}
+
+
+            {% for train in trains %}
+
+
+                <div class="train-card">
+
+
+                    <!-- TRAIN HEADER -->
+
+                    <div class="train-header">
+
+
+                        <div class="train-name">
+
+                            <div class="train-icon">
+                                🚆
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    {{ train.name }}
+                                </h3>
+
+                                <div class="train-number">
+
+                                    Train No:
+                                    {{ train.number }}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="available">
+
+                            ✓ Available
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         JOURNEY TIMING
+                    ================================================= -->
+
+                    <div class="journey-row">
+
+
+                        {% if train.number == "12627" %}
+
+
+                            <div class="time-box">
+
+                                <div class="time">
+                                    19:20
+                                </div>
+
+                                <div class="station">
+                                    {{ train.from }}
+                                </div>
+
+                            </div>
+
+
+                            <div class="time-line">
+
+                                <div class="duration">
+                                    34h 10m
+                                </div>
+
+                                <div class="line"></div>
+
+                            </div>
+
+
+                            <div class="time-box">
+
+                                <div class="time">
+                                    05:30
+                                </div>
+
+                                <div class="station">
+                                    {{ train.to }}
+                                </div>
+
+                            </div>
+
+
+                        {% elif train.number == "16526" %}
+
+
+                            <div class="time-box">
+
+                                <div class="time">
+                                    20:15
+                                </div>
+
+                                <div class="station">
+                                    {{ train.from }}
+                                </div>
+
+                            </div>
+
+
+                            <div class="time-line">
+
+                                <div class="duration">
+                                    15h 30m
+                                </div>
+
+                                <div class="line"></div>
+
+                            </div>
+
+
+                            <div class="time-box">
+
+                                <div class="time">
+                                    11:45
+                                </div>
+
+                                <div class="station">
+                                    {{ train.to }}
+                                </div>
+
+                            </div>
+
+
+                        {% elif train.number == "12028" %}
+
+
+                            <div class="time-box">
+
+                                <div class="time">
+                                    06:00
+                                </div>
+
+                                <div class="station">
+                                    {{ train.from }}
+                                </div>
+
+                            </div>
+
+
+                            <div class="time-line">
+
+                                <div class="duration">
+                                    5h 00m
+                                </div>
+
+                                <div class="line"></div>
+
+                            </div>
+
+
+                            <div class="time-box">
+
+                                <div class="time">
+                                    11:00
+                                </div>
+
+                                <div class="station">
+                                    {{ train.to }}
+                                </div>
+
+                            </div>
+
+
+                        {% endif %}
+
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         CLASSES
+                    ================================================= -->
+
+                    <div class="class-section">
+
+                        <div class="class-title">
+
+                            Available Classes
+
+                        </div>
+
+
+                        <div class="classes">
+
+
+                            <div class="class-box">
+
+                                <div class="class-code">
+                                    SL
+                                </div>
+
+                                <div class="class-name">
+                                    Sleeper
+                                </div>
+
+                            </div>
+
+
+
+                            <div class="class-box">
+
+                                <div class="class-code">
+                                    3A
+                                </div>
+
+                                <div class="class-name">
+                                    AC 3 Tier
+                                </div>
+
+                            </div>
+
+
+
+                            <div class="class-box">
+
+                                <div class="class-code">
+                                    2A
+                                </div>
+
+                                <div class="class-name">
+                                    AC 2 Tier
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         FOOTER / SELECT BUTTON
+                    ================================================= -->
+
+                    <div class="train-footer">
+
+
+                        <div class="booking-info">
+
+                            🎫
+                            {{ passengers }}
+                            passenger(s)
+                            &nbsp; • &nbsp;
+                            📅
+                            {{ journey_date or "Date not selected" }}
+
+                        </div>
+
+
+                        <!-- IMPORTANT:
+                             Pass train, source, destination,
+                             date and passengers to /book
+                        -->
+
+                        <a
+                            href="/book?train={{ train.name }}&source={{ train.from }}&destination={{ train.to }}&date={{ journey_date }}&passengers={{ passengers }}"
+                            class="select-btn"
+                        >
+
+                            Select Train →
+
+                        </a>
+
+
+                    </div>
+
+
+                </div>
+
+
+            {% endfor %}
+
+
+        {% else %}
+
+
+            <!-- =================================================
+                 NO TRAINS FOUND
+            ================================================= -->
+
+            <div class="no-results">
+
+
+                <div class="no-results-icon">
+                    🚆
+                </div>
+
+
+                <h3>
+                    No Trains Found
+                </h3>
+
+
+                <p>
+                    We couldn't find a train for the selected
+                    route. Please check your From and To
+                    stations and try again.
+                </p>
+
+
+                <a
+                    href="/"
+                    class="home-btn"
+                >
+                    ← Search Again
+                </a>
+
+
+            </div>
+
+
+        {% endif %}
+
+
+    </main>
+
+
+
+    <!-- =================================================
+         FOOTER
+    ================================================= -->
+
+    <footer>
+
+        🚆 Train Reservation System
+        &nbsp; | &nbsp;
+        Data Structures Project
+
+    </footer>
+
+
+</body>
+
+</html>

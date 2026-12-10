@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Greedy Train Selection</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+        }
+
+        header {
+            background: #1e3a8a;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 900px;
+            margin: 40px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h2 {
+            color: #1e3a8a;
+        }
+
+        .info {
+            background: #eff6ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        button {
+            background: #1e3a8a;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #172554;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 10px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            text-decoration: none;
+            color: #1e3a8a;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🚆 Greedy Train Selection</h1>
+    <p>Phase 4 – Algorithmic Problem Solving</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>Greedy Technique</h2>
+
+        <div class="info">
+            <p>
+                The system examines the available trains and
+                selects the train with the smallest train number.
+            </p>
+
+            <p>
+                This demonstrates the Greedy approach by making
+                the best available choice at each step.
+            </p>
+        </div>
+
+        <form action="/greedy" method="GET">
+            <button type="submit">
+                🔍 Select Train Using Greedy
+            </button>
+        </form>
+
+        {% if selected_train %}
+
+        <div class="result">
+
+            <h2>✅ Selected Train</h2>
+
+            <p>
+                <b>Train Number:</b>
+                {{ selected_train.number }}
+            </p>
+
+            <p>
+                <b>Train Name:</b>
+                {{ selected_train.name }}
+            </p>
+
+            <p>
+                <b>Route:</b>
+                {{ selected_train["from"] }}
+                →
+                {{ selected_train["to"] }}
+            </p>
+
+            <p>
+                <b>Greedy Choice:</b>
+                Smallest available train number
+            </p>
+
+        </div>
+
+        {% endif %}
+
+        <a href="/" class="back">
+            ← Back to Home
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

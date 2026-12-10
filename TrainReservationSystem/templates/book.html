@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Train Ticket | Train Reservation System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #1e293b;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #1e3a8a;
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            font-size: 25px;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 0 18px;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .page-heading h2 {
+            font-size: 30px;
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+
+        .page-heading p {
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        .booking-card {
+            background: white;
+            border-radius: 14px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .section-title {
+            font-size: 19px;
+            color: #1e3a8a;
+            margin: 22px 0 17px;
+            padding-bottom: 9px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .section-title:first-child {
+            margin-top: 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #334155;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14px;
+            background: white;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .fare-card {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 25px;
+        }
+
+        .fare-card h3 {
+            color: #1e3a8a;
+            margin-bottom: 15px;
+            font-size: 19px;
+        }
+
+        .fare-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 8px 0;
+            color: #334155;
+            font-size: 15px;
+        }
+
+        .fare-row strong {
+            text-align: right;
+        }
+
+        .total-row {
+            border-top: 1px solid #bfdbfe;
+            margin-top: 10px;
+            padding-top: 15px;
+            font-size: 19px;
+            font-weight: bold;
+            color: #1e3a8a;
+        }
+
+        .availability {
+            margin-top: 14px;
+            padding: 12px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: bold;
+            background: #f8fafc;
+            color: #475569;
+        }
+
+        .availability.available {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .availability.unavailable {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .error-message {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+            border-radius: 7px;
+            padding: 13px;
+            margin-bottom: 20px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 20px;
+            border: none;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            flex: 1;
+        }
+
+        .btn-primary {
+            background: #1e3a8a;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e1;
+        }
+
+        .btn:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .note {
+            margin-top: 18px;
+            font-size: 12px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 15px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px;
+            }
+
+            header h1 {
+                font-size: 21px;
+            }
+
+            nav {
+                gap: 12px;
+            }
+
+            .booking-card {
+                padding: 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🚆 Train Reservation System</h1>
+
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+       <a href="{{ url_for('passenger_dashboard') }}">View Trains</a>
+        <a href="{{ url_for('book_ticket') }}">Book Ticket</a>
+        <a href="{{ url_for('view_bookings') }}">My Bookings</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="page-heading">
+        <h2>Book Your Train Ticket</h2>
+        <p>Enter your passenger and journey details below.</p>
+    </div>
+
+    <div class="booking-card">
+
+        {% if error %}
+        <div class="error-message">
+            ⚠️ {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('book_ticket') }}" id="bookingForm">
+
+            <h3 class="section-title">Passenger Details</h3>
+
+            <div class="form-grid">
+
+                <div class="form-group full-width">
+                    <label for="passenger_name">Passenger Name</label>
+                    <input
+                        type="text"
+                        id="passenger_name"
+                        name="passenger_name"
+                        placeholder="Enter passenger's full name"
+                        value="{{ request.form.get('passenger_name', '') }}"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input
+                        type="number"
+                        id="age"
+                        name="age"
+                        min="1"
+                        max="120"
+                        placeholder="Enter age"
+                        value="{{ request.form.get('age', '') }}"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <select id="gender" name="gender" required>
+                        <option value="">Select Gender</option>
+                        <option value="Male"
+                            {% if request.form.get('gender') == 'Male' %}selected{% endif %}>
+                            Male
+                        </option>
+                        <option value="Female"
+                            {% if request.form.get('gender') == 'Female' %}selected{% endif %}>
+                            Female
+                        </option>
+                        <option value="Other"
+                            {% if request.form.get('gender') == 'Other' %}selected{% endif %}>
+                            Other
+                        </option>
+                    </select>
+                </div>
+
+            </div>
+
+            <h3 class="section-title">Journey Details</h3>
+
+            <div class="form-grid">
+
+                <div class="form-group full-width">
+                    <label for="train">Select Train</label>
+
+                    <select id="train" name="train" required>
+                        <option value="">-- Select a Train --</option>
+
+                        {% for train in trains %}
+                            {% set train_value = train.get('number', train.get('train_number', train.get('name', ''))) %}
+                            {% set train_name = train.get('name', train.get('train_name', train_value)) %}
+                            {% set selected_train = request.form.get('train', '') %}
+
+                            <option
+                                value="{{ train_value }}"
+                                {% if selected_train|string == train_value|string %}selected{% endif %}
+                            >
+                                {{ train_value }} - {{ train_name }}
+                                ({{ train.get('source', '') }} → {{ train.get('destination', '') }})
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="source">Source Station</label>
+                    <input
+                        type="text"
+                        id="source"
+                        name="source"
+                        placeholder="Starting station"
+                        value="{{ request.form.get('source', '') }}"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="destination">Destination Station</label>
+                    <input
+                        type="text"
+                        id="destination"
+                        name="destination"
+                        placeholder="Destination station"
+                        value="{{ request.form.get('destination', '') }}"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="journey_date">Journey Date</label>
+                    <input
+                        type="date"
+                        id="journey_date"
+                        name="journey_date"
+                        value="{{ request.form.get('journey_date', '') }}"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="tickets">Number of Tickets</label>
+                    <select id="tickets" name="tickets" required>
+                        {% for number in range(1, 6) %}
+                        <option
+                            value="{{ number }}"
+                            {% if request.form.get('tickets', '1')|int == number %}selected{% endif %}
+                        >
+                            {{ number }} Ticket{% if number > 1 %}s{% endif %}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="travel_class">Travel Class</label>
+                    <select id="travel_class" name="travel_class" required>
+                        <option value="">-- Select Travel Class --</option>
+
+                        <option value="Sleeper"
+                            {% if request.form.get('travel_class') in ['Sleeper', 'Sleeper (SL)'] %}selected{% endif %}>
+                            Sleeper Class (SL)
+                        </option>
+
+                        <option value="3A"
+                            {% if request.form.get('travel_class') in ['3A', 'AC 3 Tier (3A)'] %}selected{% endif %}>
+                            AC 3 Tier (3A)
+                        </option>
+
+                        <option value="2A"
+                            {% if request.form.get('travel_class') in ['2A', 'AC 2 Tier (2A)'] %}selected{% endif %}>
+                            AC 2 Tier (2A)
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="berth_preference">Berth Preference</label>
+                    <select id="berth_preference" name="berth_preference">
+                        <option value="No Preference"
+                            {% if request.form.get('berth_preference', 'No Preference') == 'No Preference' %}selected{% endif %}>
+                            No Preference
+                        </option>
+                        <option value="Lower"
+                            {% if request.form.get('berth_preference') == 'Lower' %}selected{% endif %}>
+                            Lower Berth
+                        </option>
+                        <option value="Middle"
+                            {% if request.form.get('berth_preference') == 'Middle' %}selected{% endif %}>
+                            Middle Berth
+                        </option>
+                        <option value="Upper"
+                            {% if request.form.get('berth_preference') == 'Upper' %}selected{% endif %}>
+                            Upper Berth
+                        </option>
+                        <option value="Side Lower"
+                            {% if request.form.get('berth_preference') == 'Side Lower' %}selected{% endif %}>
+                            Side Lower
+                        </option>
+                        <option value="Side Upper"
+                            {% if request.form.get('berth_preference') == 'Side Upper' %}selected{% endif %}>
+                            Side Upper
+                        </option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="fare-card">
+
+                <h3>💰 Fare Summary</h3>
+
+                <div class="fare-row">
+                    <span>Selected Train</span>
+                    <strong id="summaryTrain">Not selected</strong>
+                </div>
+
+                <div class="fare-row">
+                    <span>Travel Class</span>
+                    <strong id="summaryClass">Not selected</strong>
+                </div>
+
+                <div class="fare-row">
+                    <span>Fare per Ticket</span>
+                    <strong id="farePerTicket">₹0</strong>
+                </div>
+
+                <div class="fare-row">
+                    <span>Number of Tickets</span>
+                    <strong id="summaryTickets">1</strong>
+                </div>
+
+                <div class="fare-row total-row">
+                    <span>Total Fare</span>
+                    <strong id="totalFare">₹0</strong>
+                </div>
+
+                <div id="availabilityMessage" class="availability">
+                    Select a train, date, and travel class to check availability.
+                </div>
+
+            </div>
+
+            <div class="button-group">
+                <button type="submit" class="btn btn-primary" id="submitButton">
+                    Confirm Booking
+                </button>
+
+                <a href="{{ url_for('home') }}" class="btn btn-secondary">
+                    Cancel
+                </a>
+            </div>
+
+            <p class="note">
+                Note: The fare displayed is an estimate based on the selected train
+                and travel class. Final booking confirmation depends on seat
+                availability checked by the server.
+            </p>
+
+        </form>
+    </div>
+</div>
+
+<footer>
+    Train Reservation System | MCA Data Structures Project
+</footer>
+
+<script>
+    /*
+     * These prices must match the fare values configured in app.py.
+     * The server remains responsible for validating fares and seat availability.
+     */
+
+    const trainFares = {
+        "12627": {
+            name: "Karnataka Express",
+            fares: {
+                "Sleeper": 650,
+                "3A": 1650,
+                "2A": 2350
+            }
+        },
+
+        "16526": {
+            name: "Kanyakumari Express",
+            fares: {
+                "Sleeper": 450,
+                "3A": 1200,
+                "2A": 1750
+            }
+        },
+
+        "12028": {
+            name: "Chennai Shatabdi",
+            fares: {
+                "Sleeper": 350,
+                "3A": 900,
+                "2A": 1300
+            }
+        }
+    };
+
+    const trainSelect = document.getElementById("train");
+    const sourceInput = document.getElementById("source");
+    const destinationInput = document.getElementById("destination");
+    const dateInput = document.getElementById("journey_date");
+    const ticketsSelect = document.getElementById("tickets");
+    const classSelect = document.getElementById("travel_class");
+
+    const summaryTrain = document.getElementById("summaryTrain");
+    const summaryClass = document.getElementById("summaryClass");
+    const farePerTicket = document.getElementById("farePerTicket");
+    const summaryTickets = document.getElementById("summaryTickets");
+    const totalFare = document.getElementById("totalFare");
+    const availabilityMessage = document.getElementById("availabilityMessage");
+    const submitButton = document.getElementById("submitButton");
+
+    function formatRupees(amount) {
+        return "₹" + Number(amount).toLocaleString("en-IN");
+    }
+
+    function getSelectedTrainNumber() {
+        return trainSelect.value.trim();
+    }
+
+    function getSelectedClass() {
+        return classSelect.value;
+    }
+
+    function updateFareSummary() {
+        const trainNumber = getSelectedTrainNumber();
+        const travelClass = getSelectedClass();
+        const ticketCount = parseInt(ticketsSelect.value || "1", 10);
+
+        const selectedTrain = trainFares[trainNumber];
+
+        summaryTickets.textContent = ticketCount;
+
+        if (!selectedTrain) {
+            summaryTrain.textContent = "Not selected";
+            farePerTicket.textContent = "₹0";
+            totalFare.textContent = "₹0";
+            updateAvailabilityMessage();
+            return;
+        }
+
+        summaryTrain.textContent =
+            trainNumber + " - " + selectedTrain.name;
+
+        if (!travelClass || selectedTrain.fares[travelClass] === undefined) {
+            summaryClass.textContent = "Not selected";
+            farePerTicket.textContent = "₹0";
+            totalFare.textContent = "₹0";
+            updateAvailabilityMessage();
+            return;
+        }
+
+        const fare = selectedTrain.fares[travelClass];
+
+        summaryClass.textContent = travelClass;
+        farePerTicket.textContent = formatRupees(fare);
+        totalFare.textContent = formatRupees(fare * ticketCount);
+
+        updateAvailabilityMessage();
+    }
+
+    function updateAvailabilityMessage() {
+        const trainNumber = getSelectedTrainNumber();
+        const journeyDate = dateInput.value;
+        const travelClass = getSelectedClass();
+        const ticketCount = parseInt(ticketsSelect.value || "1", 10);
+
+        availabilityMessage.className = "availability";
+
+        if (!trainNumber || !journeyDate || !travelClass) {
+            availabilityMessage.textContent =
+                "Select a train, date, and travel class to check availability.";
+
+            submitButton.disabled = false;
+            return;
+        }
+
+        /*
+         * This message is only a preliminary browser-side check.
+         * Actual seat availability is checked by app.py during booking.
+         */
+        availabilityMessage.textContent =
+            "Your selection is ready. The server will verify available seats when you confirm.";
+
+        availabilityMessage.classList.add("available");
+        submitButton.disabled = false;
+
+        /*
+         * Prevent an accidental zero-ticket value.
+         */
+        if (ticketCount < 1 || ticketCount > 5) {
+            availabilityMessage.textContent =
+                "Please select between 1 and 5 tickets.";
+
+            availabilityMessage.className = "availability unavailable";
+            submitButton.disabled = true;
+        }
+    }
+
+    function updateStations() {
+        const trainNumber = getSelectedTrainNumber();
+
+        const stations = {
+            "12627": {
+                source: "Bangalore",
+                destination: "New Delhi"
+            },
+            "16526": {
+                source: "Bangalore",
+                destination: "Kanyakumari"
+            },
+            "12028": {
+                source: "Bangalore",
+                destination: "Chennai"
+            }
+        };
+
+        if (stations[trainNumber]) {
+            sourceInput.value = stations[trainNumber].source;
+            destinationInput.value = stations[trainNumber].destination;
+        } else {
+            sourceInput.value = "";
+            destinationInput.value = "";
+        }
+
+        updateFareSummary();
+    }
+
+    function setMinimumDate() {
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, "0");
+        const day = String(today.getDate()).padStart(2, "0");
+
+        dateInput.min = `${year}-${month}-${day}`;
+    }
+
+    trainSelect.addEventListener("change", updateStations);
+    classSelect.addEventListener("change", updateFareSummary);
+    ticketsSelect.addEventListener("change", updateFareSummary);
+    dateInput.addEventListener("change", updateAvailabilityMessage);
+
+    document.getElementById("bookingForm").addEventListener("submit", function(event) {
+        const trainNumber = getSelectedTrainNumber();
+        const travelClass = getSelectedClass();
+        const journeyDate = dateInput.value;
+        const ticketCount = parseInt(ticketsSelect.value || "0", 10);
+
+        if (!trainNumber || !travelClass || !journeyDate) {
+            event.preventDefault();
+            alert("Please select a train, journey date, and travel class.");
+            return;
+        }
+
+        if (ticketCount < 1 || ticketCount > 5) {
+            event.preventDefault();
+            alert("You can book between 1 and 5 tickets at a time.");
+            return;
+        }
+
+        const selectedTrain = trainFares[trainNumber];
+
+        if (!selectedTrain || selectedTrain.fares[travelClass] === undefined) {
+            event.preventDefault();
+            alert("Invalid train or travel class selected.");
+            return;
+        }
+    });
+
+    setMinimumDate();
+    updateFareSummary();
+
+    /*
+     * Restore station names when the page reloads after a validation error.
+     */
+    if (trainSelect.value) {
+        const trainNumber = getSelectedTrainNumber();
+
+        if (!sourceInput.value && !destinationInput.value) {
+            updateStations();
+        } else {
+            updateFareSummary();
+        }
+    }
+</script>
+
+</body>
+</html>

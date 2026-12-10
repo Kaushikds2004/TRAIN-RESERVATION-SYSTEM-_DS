@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Booking | Train Reservation System</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f8;
+            color: #222;
+        }
+
+
+        /* HEADER */
+
+        header {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            opacity: 0.9;
+        }
+
+
+        /* CONTAINER */
+
+        .container {
+            width: 90%;
+            max-width: 650px;
+            margin: 40px auto;
+        }
+
+
+        /* FORM CARD */
+
+        .edit-card {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.10);
+        }
+
+        .edit-card h2 {
+            text-align: center;
+            color: #1e3a8a;
+            margin-bottom: 25px;
+        }
+
+
+        /* BOOKING ID */
+
+        .booking-info {
+            background: #eff6ff;
+            color: #1e3a8a;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+
+        /* FORM GROUP */
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+        }
+
+
+        /* UPDATE BUTTON */
+
+        .update-button {
+            width: 100%;
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .update-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37,99,235,0.35);
+        }
+
+
+        /* BACK BUTTON */
+
+        .back-section {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .back-button {
+            display: inline-block;
+            background: white;
+            color: #1e3a8a;
+            padding: 11px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            border: 2px solid #1e3a8a;
+            transition: 0.3s;
+        }
+
+        .back-button:hover {
+            background: #1e3a8a;
+            color: white;
+        }
+
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            color: #777;
+            padding: 20px;
+            margin-top: 10px;
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+
+            header h1 {
+                font-size: 25px;
+            }
+
+            .edit-card {
+                padding: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- HEADER -->
+
+    <header>
+
+        <h1>✏️ Edit Train Booking</h1>
+
+        <p>Update your passenger and journey details</p>
+
+    </header>
+
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="container">
+
+
+        <div class="edit-card">
+
+
+            <h2>Booking Details</h2>
+
+
+            <div class="booking-info">
+
+                🎫 Booking ID: #{{ booking.booking_id }}
+
+            </div>
+
+
+            <form method="POST">
+
+
+                <!-- PASSENGER NAME -->
+
+                <div class="form-group">
+
+                    <label>👤 Passenger Name</label>
+
+                    <input
+                        type="text"
+                        name="name"
+                        value="{{ booking.name }}"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- TRAIN -->
+
+                <div class="form-group">
+
+                    <label>🚆 Train</label>
+
+                    <input
+                        type="text"
+                        name="train"
+                        value="{{ booking.train }}"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- DATE -->
+
+                <div class="form-group">
+
+                    <label>📅 Journey Date</label>
+
+                    <input
+                        type="date"
+                        name="date"
+                        value="{{ booking.date }}"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- SOURCE -->
+
+                <div class="form-group">
+
+                    <label>📍 From</label>
+
+                    <input
+                        type="text"
+                        name="source"
+                        value="{{ booking.source }}"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- DESTINATION -->
+
+                <div class="form-group">
+
+                    <label>📍 To</label>
+
+                    <input
+                        type="text"
+                        name="destination"
+                        value="{{ booking.destination }}"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- TICKETS -->
+
+                <div class="form-group">
+
+                    <label>🎟 Number of Tickets</label>
+
+                    <input
+                        type="number"
+                        name="tickets"
+                        value="{{ booking.tickets }}"
+                        min="1"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- UPDATE -->
+
+                <button type="submit" class="update-button">
+
+                    💾 Update Booking
+
+                </button>
+
+
+            </form>
+
+
+        </div>
+
+
+        <!-- BACK BUTTON -->
+
+        <div class="back-section">
+
+            <a href="/bookings" class="back-button">
+
+                ← Back to Bookings
+
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        🚆 Train Reservation System | Data Structures Project
+
+    </footer>
+
+
+</body>
+
+</html>

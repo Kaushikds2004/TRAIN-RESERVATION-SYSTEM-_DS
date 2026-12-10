@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Train Reservation System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f3f6fb;
+            color: #1f2937;
+        }
+
+        /* HEADER */
+
+        header {
+            background: #1e3a8a;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #fbbf24;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 360px;
+            padding: 65px 7%;
+            color: white;
+            background: linear-gradient(
+                120deg,
+                #1e3a8a,
+                #2563eb,
+                #0f766e
+            );
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 18px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            color: #e0e7ff;
+        }
+
+        .hero-button {
+            display: inline-block;
+            padding: 13px 24px;
+            background: #fbbf24;
+            color: #172554;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .hero-button:hover {
+            background: #f59e0b;
+            transform: translateY(-2px);
+        }
+
+        /* TRAIN SEARCH */
+
+        .search-container {
+            width: 86%;
+            max-width: 1200px;
+            margin: -45px auto 40px;
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            position: relative;
+        }
+
+        .search-container h2 {
+            color: #1e3a8a;
+            margin-bottom: 22px;
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(130px, 1fr)) auto;
+            gap: 15px;
+            align-items: end;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #374151;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            background: white;
+            font-size: 14px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: 2px solid #93c5fd;
+            border-color: #2563eb;
+        }
+
+        .search-button {
+            padding: 13px 20px;
+            background: #1e3a8a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .search-button:hover {
+            background: #2563eb;
+        }
+
+        /* COMMON SECTIONS */
+
+        .section {
+            width: 86%;
+            max-width: 1200px;
+            margin: 45px auto;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-heading h2 {
+            font-size: 29px;
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+
+        .section-heading p {
+            color: #6b7280;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* QUICK SERVICES */
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .service-card {
+            display: block;
+            background: white;
+            padding: 28px 22px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: inherit;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 24px rgba(30, 58, 138, 0.12);
+            border-color: #93c5fd;
+        }
+
+        .service-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 12px;
+            background: #dbeafe;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+            margin-bottom: 18px;
+        }
+
+        .service-card h3 {
+            color: #1e3a8a;
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            color: #6b7280;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .service-link {
+            display: inline-block;
+            margin-top: 17px;
+            color: #2563eb;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* ALGORITHM LINKS */
+
+        .algorithm-panel {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .algorithm-panel h3 {
+            color: #1e3a8a;
+            margin-bottom: 10px;
+            font-size: 21px;
+        }
+
+        .algorithm-panel > p {
+            color: #6b7280;
+            line-height: 1.6;
+            margin-bottom: 22px;
+            font-size: 14px;
+        }
+
+        .algorithm-links {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .algorithm-link {
+            display: block;
+            padding: 17px;
+            background: #eff6ff;
+            color: #1e40af;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .algorithm-link:hover {
+            background: #dbeafe;
+            transform: translateY(-2px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            margin-top: 60px;
+            padding: 28px 7%;
+            background: #172554;
+            color: white;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #dbeafe;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 1000px) {
+            .search-form {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .search-button {
+                width: 100%;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .algorithm-links {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 650px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            nav {
+                gap: 13px;
+            }
+
+            nav a {
+                font-size: 13px;
+            }
+
+            .hero {
+                padding: 55px 6%;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .search-container,
+            .section {
+                width: 92%;
+            }
+
+            .search-container {
+                padding: 20px;
+                margin-top: -25px;
+            }
+
+            .search-form,
+            .services-grid,
+            .algorithm-links {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading h2 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER AND NAVIGATION -->
+
+    <header>
+        <div class="logo">
+            🚆 Train Reservation System
+        </div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/trains">Trains</a>
+            <a href="/bookings">My Bookings</a>
+            <a href="/search">Search Passenger</a>
+            <a href="/waiting">Waiting List</a>
+            <a href="/cancelled">Cancelled Tickets</a>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Your Journey Begins Here</h1>
+
+            <p>
+                Search trains, reserve your tickets, manage your bookings,
+                and access your passenger information through one convenient
+                railway reservation system.
+            </p>
+
+            <a href="/trains" class="hero-button">
+                Explore Trains →
+            </a>
+        </div>
+    </section>
+
+    <!-- TRAIN SEARCH FORM -->
+
+    <section class="search-container">
+        <h2>🔎 Find Your Train</h2>
+
+        <form action="/trains" method="GET" class="search-form">
+
+            <div class="form-group">
+                <label for="from">From Station</label>
+
+                <select name="from" id="from" required>
+                    <option value="Bangalore">Bangalore</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="to">To Station</label>
+
+                <select name="to" id="to" required>
+                    <option value="">Select destination</option>
+                    <option value="New Delhi">New Delhi</option>
+                    <option value="Kanyakumari">Kanyakumari</option>
+                    <option value="Chennai">Chennai</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="date">Journey Date</label>
+
+                <input
+                    type="date"
+                    id="date"
+                    name="date"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="passengers">Passengers</label>
+
+                <select id="passengers" name="passengers">
+                    <option value="1">1 Passenger</option>
+                    <option value="2">2 Passengers</option>
+                    <option value="3">3 Passengers</option>
+                    <option value="4">4 Passengers</option>
+                    <option value="5">5 Passengers</option>
+                </select>
+            </div>
+
+            <button type="submit" class="search-button">
+                Search Trains
+            </button>
+
+        </form>
+    </section>
+
+    <!-- QUICK SERVICES -->
+
+    <section class="section">
+        <div class="section-heading">
+            <h2>Quick Services</h2>
+
+            <p>
+                Access all your railway reservation services from one place.
+            </p>
+        </div>
+
+        <div class="services-grid">
+
+            <!-- TRAIN SEARCH -->
+
+            <a href="/trains" class="service-card">
+                <div class="service-icon">🚆</div>
+
+                <h3>View Trains</h3>
+
+                <p>
+                    Browse available trains and check their routes
+                    before making a reservation.
+                </p>
+
+                <span class="service-link">View Trains →</span>
+            </a>
+
+            <!-- BOOK TICKET -->
+
+            <a href="/trains" class="service-card">
+                <div class="service-icon">🎫</div>
+
+                <h3>Book Ticket</h3>
+
+                <p>
+                    Search for a train, select your preferred journey,
+                    and enter passenger details.
+                </p>
+
+                <span class="service-link">Book Now →</span>
+            </a>
+
+            <!-- MY BOOKINGS -->
+
+            <a href="/bookings" class="service-card">
+                <div class="service-icon">📋</div>
+
+                <h3>My Bookings</h3>
+
+                <p>
+                    View your reservations, sort booking records,
+                    edit passenger details, or cancel a ticket.
+                </p>
+
+                <span class="service-link">Manage Bookings →</span>
+            </a>
+
+            <!-- SEARCH PASSENGER -->
+
+            <a href="/search" class="service-card">
+                <div class="service-icon">🔎</div>
+
+                <h3>Search Passenger</h3>
+
+                <p>
+                    Find passenger booking information using
+                    the passenger's name.
+                </p>
+
+                <span class="service-link">Search Now →</span>
+            </a>
+
+            <!-- WAITING LIST -->
+
+            <a href="/waiting" class="service-card">
+                <div class="service-icon">👥</div>
+
+                <h3>Waiting List</h3>
+
+                <p>
+                    View waiting-list passengers and process the
+                    next passenger in queue order.
+                </p>
+
+                <span class="service-link">View Waiting List →</span>
+            </a>
+
+            <!-- CANCELLED TICKETS -->
+
+            <a href="/cancelled" class="service-card">
+                <div class="service-icon">❌</div>
+
+                <h3>Cancelled Tickets</h3>
+
+                <p>
+                    View previously cancelled tickets and their
+                    passenger and journey details.
+                </p>
+
+                <span class="service-link">View Cancelled Tickets →</span>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- ALGORITHM PAGES -->
+
+    <section class="section">
+        <div class="algorithm-panel">
+
+            <h3>🧠 Reservation Tools</h3>
+
+            <p>
+                Explore the algorithm features implemented in the
+                reservation system. These pages demonstrate how
+                algorithms can help process railway-related tasks.
+            </p>
+
+            <div class="algorithm-links">
+
+                <a href="/greedy" class="algorithm-link">
+                    ⚡ Greedy Algorithm →
+                </a>
+
+                <a href="/dynamic-programming" class="algorithm-link">
+                    🧠 Dynamic Programming →
+                </a>
+
+                <a href="/backtracking" class="algorithm-link">
+                    🔄 Backtracking Algorithm →
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>
+            © 2026 Train Reservation Management System
+        </p>
+
+        <p>
+            A Data Structures and Algorithmic Problem-Solving Project
+        </p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+        // Prevent selecting a journey date in the past.
+        const dateInput = document.getElementById("date");
+
+        const today = new Date();
+        const localToday = new Date(
+            today.getTime() - today.getTimezoneOffset() * 60000
+        ).toISOString().split("T")[0];
+
+        dateInput.min = localToday;
+
+        // Avoid selecting the same station as both source and destination.
+        const fromSelect = document.getElementById("from");
+        const toSelect = document.getElementById("to");
+
+        function validateStations() {
+            const searchButton = document.querySelector(".search-button");
+
+            if (
+                fromSelect.value &&
+                toSelect.value &&
+                fromSelect.value === toSelect.value
+            ) {
+                toSelect.setCustomValidity(
+                    "Destination must be different from the source station."
+                );
+                searchButton.disabled = true;
+            } else {
+                toSelect.setCustomValidity("");
+                searchButton.disabled = false;
+            }
+        }
+
+        fromSelect.addEventListener("change", validateStations);
+        toSelect.addEventListener("change", validateStations);
+    </script>
+
+</body>
+</html>

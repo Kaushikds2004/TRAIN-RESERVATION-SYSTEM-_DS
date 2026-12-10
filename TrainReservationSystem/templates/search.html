@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Search Passenger - Train Reservation System</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f8ff;
+            color: #172554;
+        }
+
+        header {
+            background: #1e3a8a;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .title h1 {
+            font-size: 30px;
+        }
+
+        .back-btn {
+            background: #1e3a8a;
+            color: white;
+            padding: 11px 18px;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .search-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+
+        .search-card h2 {
+            margin-bottom: 18px;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 12px;
+        }
+
+        .search-form input {
+            flex: 1;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .search-btn {
+            background: #1e3a8a;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .search-btn:hover {
+            background: #172554;
+        }
+
+        .result-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+            border-left: 5px solid #2563eb;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .passenger-name {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .booking-id {
+            color: #64748b;
+        }
+
+        .train {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .route {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .station {
+            font-weight: bold;
+        }
+
+        .arrow {
+            color: #2563eb;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            background: #f8fafc;
+            padding: 18px;
+            border-radius: 10px;
+        }
+
+        .label {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .value {
+            font-weight: bold;
+        }
+
+        .empty {
+            background: white;
+            text-align: center;
+            padding: 60px 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+        }
+
+        .empty-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .empty p {
+            color: #64748b;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 800px) {
+
+            header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .title {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .search-form {
+                flex-direction: column;
+            }
+
+            .details {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 500px) {
+
+            .details {
+                grid-template-columns: 1fr;
+            }
+
+            .result-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="logo">
+        🚆 Train Reservation System
+    </div>
+
+    <nav>
+
+        <a href="/">Home</a>
+
+        <a href="/trains">Trains</a>
+
+        <a href="/bookings">My Bookings</a>
+
+        <a href="/waiting">Waiting List</a>
+
+    </nav>
+
+</header>
+
+
+
+<div class="container">
+
+
+    <div class="title">
+
+        <h1>
+            🔎 Search Passenger
+        </h1>
+
+        <a href="/" class="back-btn">
+            ← Back to Home
+        </a>
+
+    </div>
+
+
+
+    <div class="search-card">
+
+        <h2>
+            Search Booking by Passenger Name
+        </h2>
+
+
+        <form
+            action="/search"
+            method="POST"
+            class="search-form"
+        >
+
+            <input
+                type="text"
+                name="name"
+                value="{{ search_name }}"
+                placeholder="Enter passenger name"
+                required
+            >
+
+
+            <button
+                type="submit"
+                class="search-btn"
+            >
+                🔎 Search
+            </button>
+
+        </form>
+
+    </div>
+
+
+
+    {% if search_name %}
+
+        {% if results %}
+
+            <h2 style="margin-bottom: 18px;">
+                Search Results
+            </h2>
+
+
+            {% for booking in results %}
+
+            <div class="result-card">
+
+
+                <div class="result-header">
+
+                    <div class="passenger-name">
+                        👤 {{ booking.name }}
+                    </div>
+
+                    <div class="booking-id">
+                        Booking ID: #{{ booking.booking_id }}
+                    </div>
+
+                </div>
+
+
+                <div class="train">
+                    🚆 {{ booking.train }}
+                </div>
+
+
+                <div class="route">
+
+                    <div class="station">
+                        {{ booking.source }}
+                    </div>
+
+                    <div class="arrow">
+                        ─── 🚆 ───▶
+                    </div>
+
+                    <div class="station">
+                        {{ booking.destination }}
+                    </div>
+
+                </div>
+
+
+                <div class="details">
+
+
+                    <div>
+
+                        <div class="label">
+                            Age
+                        </div>
+
+                        <div class="value">
+                            {{ booking.age }}
+                        </div>
+
+                    </div>
+
+
+                    <div>
+
+                        <div class="label">
+                            Gender
+                        </div>
+
+                        <div class="value">
+                            {{ booking.gender }}
+                        </div>
+
+                    </div>
+
+
+                    <div>
+
+                        <div class="label">
+                            Journey Date
+                        </div>
+
+                        <div class="value">
+                            {{ booking.date }}
+                        </div>
+
+                    </div>
+
+
+                    <div>
+
+                        <div class="label">
+                            Tickets
+                        </div>
+
+                        <div class="value">
+                            {{ booking.tickets }}
+                        </div>
+
+                    </div>
+
+
+                    <div>
+
+                        <div class="label">
+                            Travel Class
+                        </div>
+
+                        <div class="value">
+                            {{ booking.travel_class }}
+                        </div>
+
+                    </div>
+
+
+                    <div>
+
+                        <div class="label">
+                            Berth
+                        </div>
+
+                        <div class="value">
+                            {{ booking.berth }}
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+            {% endfor %}
+
+
+        {% else %}
+
+
+            <div class="empty">
+
+                <div class="empty-icon">
+                    🔍
+                </div>
+
+                <h2>
+                    Passenger Not Found
+                </h2>
+
+                <p>
+                    No booking was found for "{{ search_name }}".
+                </p>
+
+            </div>
+
+
+        {% endif %}
+
+
+    {% endif %}
+
+
+</div>
+
+
+</body>
+
+</html>

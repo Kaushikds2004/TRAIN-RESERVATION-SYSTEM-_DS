@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Security Login | Train Reservation System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #0f172a;
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+        header {
+            background: #1e293b;
+            border-bottom: 1px solid #334155;
+            color: white;
+            padding: 0 7%;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #f8fafc;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        nav a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        nav a:hover {
+            color: #f8fafc;
+        }
+
+        .passenger-link {
+            background: #334155;
+            color: #e2e8f0;
+            padding: 6px 14px;
+            border-radius: 20px;
+        }
+
+        /* MAIN */
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            background: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%);
+        }
+
+        .admin-card {
+            background: #1e293b;
+            width: 100%;
+            max-width: 460px;
+            border-radius: 18px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+            border: 1px solid #334155;
+            padding: 40px 34px;
+            text-align: center;
+            position: relative;
+        }
+
+        .shield-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: rgba(37, 99, 235, 0.15);
+            border: 2px solid #3b82f6;
+            color: #60a5fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            margin: 0 auto 16px;
+        }
+
+        .security-badge {
+            display: inline-block;
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .admin-card h2 {
+            color: white;
+            font-size: 25px;
+            margin-bottom: 6px;
+        }
+
+        .admin-card p.subtitle {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        /* ROLE SWITCHER */
+        .role-switch-banner {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 13px;
+            color: #cbd5e1;
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .role-switch-banner a {
+            color: #60a5fa;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        /* ERROR */
+        .error-alert {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: #fca5a5;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        /* FORM */
+        form {
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            color: #cbd5e1;
+            margin-bottom: 6px;
+        }
+
+        .form-group input {
+            width: 100%;
+            height: 48px;
+            padding: 0 14px;
+            background: #0f172a;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            font-size: 15px;
+            color: white;
+            outline: none;
+            transition: 0.2s border, 0.2s box-shadow;
+        }
+
+        .form-group input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        .admin-submit-btn {
+            width: 100%;
+            height: 48px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: 0.2s background, 0.2s transform;
+        }
+
+        .admin-submit-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        /* CREDENTIALS CALLOUT */
+        .admin-creds-box {
+            background: rgba(30, 41, 59, 0.9);
+            border: 1px solid #3b82f6;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 24px;
+            text-align: left;
+        }
+
+        .creds-title {
+            font-size: 12px;
+            font-weight: bold;
+            color: #60a5fa;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .creds-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #0f172a;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #334155;
+            margin-top: 6px;
+            font-family: monospace;
+            font-size: 13px;
+        }
+
+        .creds-item span {
+            color: #e2e8f0;
+        }
+
+        .auto-fill-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .auto-fill-btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0b1120;
+            border-top: 1px solid #1e293b;
+            color: #64748b;
+            text-align: center;
+            padding: 20px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <a href="/" class="logo">
+        <span>🛡️</span>
+        Admin Security Gate
+    </a>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/login" class="passenger-link">👤 Passenger Portal</a>
+    </nav>
+</header>
+
+<div class="main-content">
+    <div class="admin-card">
+
+        <div class="shield-icon">
+            🛡️
+        </div>
+
+        <span class="security-badge">⚠️ Restricted Clearance</span>
+
+        <h2>Admin Portal Login</h2>
+        <p class="subtitle">Enter administrator credentials to access train schedules, linked list bookings, and system controls.</p>
+
+        <!-- SWITCH TO PASSENGER -->
+        <div class="role-switch-banner">
+            <span>👤 Not an administrator?</span>
+            <a href="/login">Go to Passenger Login ➔</a>
+        </div>
+
+        {% if error %}
+        <div class="error-alert">
+            ⛔ {{ error }}
+        </div>
+        {% endif %}
+
+        <form action="/admin/login" method="POST">
+            <div class="form-group">
+                <label for="username">Administrator ID / Username</label>
+                <input 
+                    type="text" 
+                    id="username" 
+                    name="username" 
+                    placeholder="Enter admin ID (admin)"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Security Password</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password" 
+                    placeholder="Enter admin password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="admin-submit-btn">
+                🔒 Authenticate & Access Admin Panel
+            </button>
+        </form>
+
+        <!-- CREDENTIALS HELPER -->
+        <div class="admin-creds-box">
+            <div class="creds-title">
+                🔑 Administrator Credentials
+            </div>
+            <div class="creds-item">
+                <span><b>Username:</b> admin</span>
+                <span><b>Password:</b> admin123</span>
+            </div>
+            <div style="text-align: right; margin-top: 8px;">
+                <button type="button" class="auto-fill-btn" onclick="fillAdminCreds()">
+                    ⚡ Auto-Fill Admin Credentials
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Train Reservation System | Administrative Clearance Zone</p>
+</footer>
+
+<script>
+function fillAdminCreds() {
+    document.getElementById('username').value = 'admin';
+    document.getElementById('password').value = 'admin123';
+}
+</script>
+
+</body>
+</html>
